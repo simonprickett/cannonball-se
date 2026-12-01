@@ -5,7 +5,7 @@ Written from a bring-up on a Pi Model A+ (Raspberry Pi OS Lite 32-bit, Debian 13
 a Pi 4 differs are marked *Pi 4*. Assume a fresh Raspberry Pi OS install with SSH working.
 
 What you get at the end: the CLI prints the fixture receipts (text, logo, QR) on the printer. Hooking it to real
-games (Alloy, MQTT bridge, subscriber) is separate; see `../LOG_REPLAY_PLAN.md`.
+games (Alloy and `receiver.py`) is section 7.
 
 ## 1. Printer wiring
 
@@ -54,11 +54,34 @@ sudo reboot
 If it is not empty, remove `console=serial0,115200` (and any `kgdboc=...`) with a single-line edit and keep a backup.
 
 **Pi 4:** Bluetooth owns the full UART (`ttyAMA0`) on a Pi 4, so `/dev/serial0` normally points at the **mini UART**
-(`ttyS0`), whose baud rate depends on the core clock and can be unreliable. Try 9600 as is. If the printer prints
-garbage, add one of these to `/boot/firmware/config.txt` and reboot:
-- `dtoverlay=disable-bt` (also `sudo systemctl disable hciuart`): frees the full UART for `serial0`, but loses Bluetooth.
-- `dtoverlay=miniuart-bt`: gives the full UART to `serial0` and moves Bluetooth to the mini UART.
-If the game uses a Bluetooth controller, prefer `miniuart-bt`. (Untested on the Pi 4.)
+(`ttyS0`), whose baud rate depends on the core clock and can be unreliable. Our game uses a wired USB controller, so
+we don't need Bluetooth and the simplest fix is to disable it, which hands the full UART to `serial0`. Everything
+below is a file edit, so it survives reboots (`raspi-config` writes the same files):
+
+```
+sudo cp /boot/firmware/config.txt /boot/firmware/config.txt.bak
+sudo cp /boot/firmware/cmdline.txt /boot/firmware/cmdline.txt.bak
+sudo nano /boot/firmware/config.txt      # under [all] add the two lines below (enable_uart may already be there)
+```
+```
+enable_uart=1
+dtoverlay=disable-bt
+```
+```
+sudo systemctl disable --now hciuart bluetooth     # the Bluetooth services that would otherwise fight for the port
+sudo systemctl disable --now serial-getty@ttyS0.service serial-getty@ttyAMA0.service   # login prompts on the port
+sudo nano /boot/firmware/cmdline.txt     # one line: delete console=serial0,115200 (and any console=ttyAMA0/ttyS0, kgdboc=...)
+sudo reboot
+```
+
+After the reboot, check it stuck (run the checks again after a second reboot to be sure):
+```
+ls -l /dev/serial0                       # -> ttyAMA0 (the full UART). If it says ttyS0 the overlay didn't apply.
+grep -c console= /proc/cmdline           # console=tty1 is fine; no serial0/ttyAMA0/ttyS0
+systemctl is-enabled serial-getty@ttyAMA0 serial-getty@ttyS0 hciuart     # disabled / masked
+```
+If `ttyAMA0` still reports a getty, `sudo systemctl mask serial-getty@ttyAMA0.service` prevents it ever returning.
+Rolling back is restoring the `.bak` files.
 
 ## 3. Get the code and install
 
@@ -117,3 +140,20 @@ Nothing should print while the Pi boots. If something does, the serial console i
 | Receipt prints but no QR | Link too long for native QR and mode forced to `native`; use `auto` or `bitmap`. |
 | `pip install` compiles for ages | Use the `apt` packages and `--system-site-packages` (section 3). |
 | SSH refused on a fresh image | Enable SSH in Raspberry Pi Imager's settings, or put an empty `ssh` file on the boot partition. |
+
+## 7. Printing real games (Alloy -> receiver)
+
+Needs sections 1 to 4 working, plus Alloy running (`../alloy/README.md`).
+
+1. Install the service: copy `cannonball-receipts.service` to `/etc/systemd/system/`, set `User=` and the three paths,
+   then `sudo systemctl daemon-reload && sudo systemctl enable --now cannonball-receipts`.
+   Put `RECEIPT_LOGO_PATH=assets/logo.png` etc. in `receipts/receipts.env` (copy `receipts.env.example`).
+2. Update Alloy: `sudo cp alloy/config.alloy /etc/alloy/config.alloy`, `alloy fmt /etc/alloy/config.alloy >/dev/null`,
+   `sudo systemctl restart alloy`.
+3. **Verify the real field names first.** `journalctl -u cannonball-receipts -f`, then play a game with a non-zero
+   score. You should see `game.session.end <id> score=...: queued` and then `printed game ...`. If it never logs
+   anything, Alloy's log shows the export (`journalctl -u alloy -f`); if the receipt shows `---` for initials or a
+   wrong stage, the attribute names differ from `fixtures/otlp_logs.json` and `otlp.py` needs adjusting.
+4. **No printer at a demo:** `sudo systemctl stop cannonball-receipts`. Alloy logs a warning per game and drops the
+   receipt after about 5 seconds; nothing else changes. `start` it again to resume. `disable` stops it at boot.
+5. Receipts print the Pi's local time; set the timezone (section 5).

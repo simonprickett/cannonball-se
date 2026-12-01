@@ -46,3 +46,25 @@ class ReceiptConfig:
             logo_width=int(os.environ.get("RECEIPT_LOGO_WIDTH", cls.logo_width)),
             feed_lines=int(os.environ.get("RECEIPT_FEED_LINES", cls.feed_lines)),
         )
+
+
+@dataclass
+class ReceiverConfig:
+    """Settings for receiver.py (the OTLP listener that prints a receipt per finished game)."""
+    listen_host: str = "127.0.0.1"
+    listen_port: int = 9000
+    sink: str = "serial:/dev/serial0"
+    # Ignore a game that ended longer ago than this, so a restart or a delayed retry never prints a backlog.
+    max_age_seconds: int = 300
+    # Receipts waiting for the printer; beyond this new ones are dropped (a receipt is worthless if late).
+    queue_size: int = 5
+
+    @classmethod
+    def from_env(cls) -> "ReceiverConfig":
+        return cls(
+            listen_host=os.environ.get("RECEIPT_LISTEN_HOST", cls.listen_host),
+            listen_port=int(os.environ.get("RECEIPT_LISTEN_PORT", cls.listen_port)),
+            sink=os.environ.get("RECEIPT_SINK", cls.sink),
+            max_age_seconds=int(os.environ.get("RECEIPT_MAX_AGE_SECONDS", cls.max_age_seconds)),
+            queue_size=int(os.environ.get("RECEIPT_QUEUE_SIZE", cls.queue_size)),
+        )

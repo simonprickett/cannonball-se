@@ -17,7 +17,7 @@ otelcol.receiver.otlp "game" {
 
   output {
     traces = [otelcol.processor.batch.default.input]
-    logs   = [otelcol.processor.batch.default.input]
+    logs   = [otelcol.processor.batch.default.input, otelcol.processor.filter.receipts.input]
   }
 }
 
@@ -44,5 +44,70 @@ otelcol.exporter.otlphttp "grafana_cloud" {
     // (unlike the game's config.xml <otlp_endpoint>, which does end /v1).
     endpoint = sys.env("GCLOUD_OTLP_ENDPOINT")
     auth     = otelcol.auth.basic.grafana_cloud.handler
+  }
+}
+
+// ---- Receipt printer branch ------------------------------------------------
+//
+// A second, independent copy of the logs: only game.session.end, minus the big base64 screenshot, POSTed as
+// OTLP/JSON to receipts/receiver.py. Nothing here can hold up the Cloud branch above: the exporter has its own
+// small queue and gives up quickly. If the receiver is not running (no printer at this demo), Alloy retries for
+// a few seconds, drops the batch and logs a warning; the game and Grafana Cloud are unaffected.
+
+otelcol.processor.filter "receipts" {
+  error_mode = "ignore"
+
+  // Drop every log record that is NOT a game.session.end.
+  logs {
+    log_record = ["attributes[\"event\"] != \"game.session.end\""]
+  }
+
+  output {
+    logs = [otelcol.processor.transform.receipts.input]
+  }
+}
+
+otelcol.processor.transform "receipts" {
+  error_mode = "ignore"
+
+  log_statements {
+    context    = "log"
+    statements = ["delete_key(attributes, \"screenshot_jpg\")"]
+  }
+
+  output {
+    logs = [otelcol.processor.batch.receipts.input]
+  }
+}
+
+otelcol.processor.batch "receipts" {
+  timeout = "500ms"
+
+  output {
+    logs = [otelcol.exporter.otlphttp.receipts.input]
+  }
+}
+
+otelcol.exporter.otlphttp "receipts" {
+  client {
+    // Base URL only; the exporter appends /v1/logs. Override with RECEIPT_RECEIVER_ENDPOINT in /etc/default/alloy.
+    endpoint    = coalesce(sys.env("RECEIPT_RECEIVER_ENDPOINT"), "http://127.0.0.1:9000")
+    compression = "none"
+  }
+
+  // receiver.py reads JSON only (stdlib, no protobuf dependency).
+  encoding = "json"
+
+  // Fail fast and small: a receipt is worthless late, and a missing receiver must not pile up memory.
+  retry_on_failure {
+    enabled          = true
+    initial_interval = "1s"
+    max_interval     = "2s"
+    max_elapsed_time = "5s"
+  }
+
+  sending_queue {
+    enabled    = true
+    queue_size = 10
   }
 }

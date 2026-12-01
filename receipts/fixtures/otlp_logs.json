@@ -1,0 +1,32 @@
+{
+  "_comment": "Hand-written in the shape otelcol.exporter.otlphttp (encoding json) sends. NOT yet checked against a real capture from the Pi. ended_at is rewritten by the tests.",
+  "resourceLogs": [{
+    "resource": {"attributes": [
+      {"key": "service.name", "value": {"stringValue": "cannonball-se"}},
+      {"key": "host.name", "value": {"stringValue": "redpi4"}}]},
+    "scopeLogs": [{"scope": {"name": "cannonball"}, "logRecords": [
+      {"timeUnixNano": "1767000000000000000", "body": {"stringValue": "heartbeat"},
+       "attributes": [{"key": "event", "value": {"stringValue": "heartbeat"}}]},
+      {"timeUnixNano": "1767000001000000000", "traceId": "0badc0de0badc0de0badc0de0badc0de",
+       "body": {"stringValue": "game.session.end"},
+       "attributes": [
+         {"key": "event", "value": {"stringValue": "game.session.end"}},
+         {"key": "trace_id", "value": {"stringValue": "0badc0de0badc0de0badc0de0badc0de"}},
+         {"key": "player_initials", "value": {"stringValue": "J.P"}},
+         {"key": "session_label", "value": {"stringValue": "2026-12-01 16:17:30.880 J.P"}},
+         {"key": "completion_status", "value": {"stringValue": "completed"}},
+         {"key": "final_score", "value": {"intValue": "9876543"}},
+         {"key": "final_stage", "value": {"intValue": "5"}},
+         {"key": "end_epoch_ms", "value": {"intValue": "1767000001000"}},
+         {"key": "completion_code", "value": {"intValue": "1"}}]},
+      {"timeUnixNano": "1767000002000000000", "traceId": "feedfacefeedfacefeedfacefeedface",
+       "body": {"stringValue": "game.session.end"},
+       "attributes": [
+         {"key": "event", "value": {"stringValue": "game.session.end"}},
+         {"key": "completion_status", "value": {"stringValue": "timeout"}},
+         {"key": "final_score", "value": {"intValue": "0"}},
+         {"key": "final_stage", "value": {"intValue": "1"}},
+         {"key": "end_epoch_ms", "value": {"intValue": "1767000002000"}}]}
+    ]}]
+  }]
+}

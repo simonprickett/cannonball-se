@@ -1,0 +1,21 @@
+# Receipt printer receiver. Install on the Pi:
+#   sudo cp cannonball-receipts.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/cannonball-receipts.service      # set User= and the paths
+#   sudo systemctl daemon-reload && sudo systemctl enable --now cannonball-receipts
+# Stop it (no printer at this demo): sudo systemctl stop cannonball-receipts. The game and Alloy carry on.
+[Unit]
+Description=CannonBall-SE receipt printer receiver
+After=network.target
+
+[Service]
+# The user must be in the dialout group (serial port access) and own the checkout.
+User=pi
+WorkingDirectory=/home/pi/cannonball-se/receipts
+# Optional: `-` means the unit still starts if the file is missing.
+EnvironmentFile=-/home/pi/cannonball-se/receipts/receipts.env
+ExecStart=/home/pi/cannonball-se/receipts/.venv/bin/python receiver.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

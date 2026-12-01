@@ -16,6 +16,28 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python print_receipt.py fixtures/high_score.json --sink file:out/x.raw
 ```
 
+## Printing real games (receiver)
+
+`receiver.py` is a small HTTP listener (stdlib only, port 9000, loopback). Alloy's receipt branch
+(`../alloy/config.alloy`) POSTs every `game.session.end` to it as OTLP/JSON and it prints one receipt per game.
+
+```
+game -> Alloy -> Grafana Cloud              (always, unchanged)
+          \-> filter game.session.end -> receiver.py -> printer
+```
+
+- **No printer at a demo:** `sudo systemctl stop cannonball-receipts` (or never start it). Alloy retries for about
+  5 seconds, drops the batch and logs a warning. The game and the Cloud pipeline never notice.
+- **Printer missing or failing:** the receiver logs the error and drops that receipt. It always replies 200 so
+  Alloy never retries into a duplicate print.
+- **Skipped on purpose:** zero-score games, games that ended more than `RECEIPT_MAX_AGE_SECONDS` ago, and repeats
+  of a game it has already seen (last 50 by trace id).
+- Install as a service with `cannonball-receipts.service`. Try it on the Mac against escpresso:
+  `.venv/bin/python receiver.py --sink tcp:localhost:9100`, then POST OTLP to `localhost:9000/v1/logs`.
+- Tests: `.venv/bin/python -m unittest test_receiver` (no printer or Alloy needed).
+- **Unverified:** the OTLP attribute names are taken from the C++ (`telemetry.cpp`, `outrun.cpp`), and
+  `fixtures/otlp_logs.json` is hand-written. Check against a real game on the Pi (see PI_SETUP.md section 7).
+
 ## Previewing in the emulator
 
 [escpresso](https://github.com/jflaflamme/escpresso) is a virtual ESC/POS printer with a GUI preview. It listens on

@@ -10,10 +10,9 @@ import json
 import logging
 from pathlib import Path
 
-from escpos.printer import Dummy, Network, Serial
-
 from config import ReceiptConfig
 from receipt import render
+from sinks import open_sink
 
 
 def main() -> None:
@@ -36,28 +35,16 @@ def main() -> None:
         cfg.dashboard_base_url = args.base_url.rstrip("/")
 
     msg = json.loads(args.fixture.read_text())
-    kind, _, target = args.sink.partition(":")
-
-    if kind == "file":
-        p = Dummy()
-        render(p, msg, cfg)
-        out = Path(target)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_bytes(p.output)
-        print(f"wrote {len(p.output)} bytes to {out}")
-        return
-    if kind == "tcp":
-        host, _, port = target.lstrip("/").partition(":")
-        p = Network(host, int(port or 9100))
-    elif kind == "serial":
-        # The printer is wired Pi TX -> printer RX only, so no DSR/DTR handshake.
-        p = Serial(target, baudrate=9600, dsrdtr=False)
-    else:
-        ap.error("sink must be tcp://host:port, file:path or serial:/dev/...")
+    try:
+        p, close = open_sink(args.sink)
+    except ValueError as e:
+        ap.error(str(e))
     try:
         render(p, msg, cfg)
+        if args.sink.startswith("file:"):
+            print(f"wrote {len(p.output)} bytes to {args.sink.partition(':')[2]}")
     finally:
-        p.close()
+        close()
 
 
 if __name__ == "__main__":
