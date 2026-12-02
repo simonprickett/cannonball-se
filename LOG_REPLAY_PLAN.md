@@ -3,6 +3,21 @@
 Status: **Phase 1 done (Alloy pass-through); capture and replay not started.** Paused here on 2026-10-30.
 The MQTT bridge and receipt printer idea was planned on 2026-11-06 (last sections of this file); nothing implemented.
 
+### Resume here (2026-12-02): two open tasks on this branch
+
+The receipt pipeline is built and worked at the event (Alloy -> `receipts/receiver.py` -> printer; no MQTT, see
+`receipts/README.md`). Two tasks remain, neither started:
+
+1. **QR codes on receipts.** Renderer support exists (`RECEIPT_QR_ENABLED`, `RECEIPT_DASHBOARD_BASE_URL`). Blocked on the
+   dashboards being moved to Grafana Play and the owner obtaining a token/access for it. Then: set the base URL, check the
+   link works anonymously with `var-session`, decide native vs bitmap QR (native only proven up to 29 chars; the real link is
+   far longer, so expect bitmap ~10 s unless the URL is shortened), and test on the real printer.
+2. **Log capture and replay (the original aim of the branch).** Have Alloy store logs only, in a format a script can replay
+   into Loki periodically with timestamps shifted, so Play has a static data set that stays fresh-ish. Start at "NEXT STEPS"
+   below: check `otelcol.exporter.file` exists in Alloy v1.21.3, then a replay script (shift `timeUnixNano` AND `*_epoch_ms`
+   fields; Loki rejects future/too-old entries), and a Play dashboard variant without the trace-link panel.
+   Note the capture must not disturb the receipt branch in `alloy/config.alloy`.
+
 ### Resume here (2026-11-06)
 
 Planning for the **game-end receipt printer** is complete enough to start building. Summary of what is decided:
