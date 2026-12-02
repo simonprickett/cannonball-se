@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="1280" height="760" class="diagram" role="img" aria-label="CannonBall-SE sends OTLP to Grafana Alloy on the Pi. Alloy forwards everything to Grafana Cloud and, on a separate branch, sends only game.session.end events to a receiver that prints a receipt on a thermal printer."><style>text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1f24}
+.bg{fill:#ffffff}
+.pi{fill:none;stroke:#b8c1cb;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.box{fill:#f2f4f7;stroke:#b8c1cb;stroke-width:1.5}
+.chip{fill:#ffffff;stroke:#b8c1cb;stroke-width:1.25}
+.cloudb{stroke:#c2410c;stroke-width:2.5}
+.rcptb{stroke:#0b7f78;stroke-width:2.5}
+.cloudc{stroke:#c2410c;stroke-width:2}
+.rcptc{stroke:#0b7f78;stroke-width:2}
+.ln{fill:none;stroke:#1b1f24;stroke-width:2}
+.cloudl{stroke:#c2410c;stroke-width:3}
+.rcptl{stroke:#0b7f78;stroke-width:3}
+.head-n{fill:#1b1f24}.head-cloud{fill:#c2410c}.head-rcpt{fill:#0b7f78}
+.note{fill:none;stroke:#58626e;stroke-width:1.5;stroke-dasharray:7 5}
+.t{font-size:16px}
+.t.s{font-size:14px;fill:#58626e}
+.t.b{font-weight:650;font-size:18px}
+.cloudt{fill:#c2410c}
+.lbl{font-size:18px;font-weight:650;fill:#1b1f24}
+.sub{font-size:14px;fill:#58626e}
+</style><defs>
+  <marker id="a-n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="head-n"/></marker>
+  <marker id="a-cloud" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="head-cloud"/></marker>
+  <marker id="a-rcpt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="head-rcpt"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="760" class="bg"/>
+
+<!-- Raspberry Pi 4 -->
+<rect x="20" y="60" width="925" height="580" rx="14" class="pi"/>
+<text x="44" y="92" class="lbl">Raspberry Pi 4</text>
+<text x="44" y="112" class="sub">everything in here runs on one machine, loopback only</text>
+
+<!-- Game -->
+<rect x="50" y="300" width="170" height="130" rx="8" class="box"/>
+<text x="135" y="345" class="t b" text-anchor="middle">CannonBall-SE</text>
+<text x="135" y="368" class="t s" text-anchor="middle">C++ arcade game</text>
+<text x="135" y="388" class="t s" text-anchor="middle">OpenTelemetry SDK</text>
+
+<!-- Game to Alloy -->
+<line x1="220" y1="365" x2="348" y2="365" class="ln" marker-end="url(#a-n)"/>
+<text x="285" y="348" class="t s" text-anchor="middle">OTLP/HTTP</text>
+<text x="285" y="391" class="t s" text-anchor="middle">traces + logs</text>
+
+<!-- Alloy -->
+<rect x="350" y="170" width="290" height="440" rx="10" class="box alloy"/>
+<text x="495" y="205" class="t b" text-anchor="middle">Grafana Alloy</text>
+<text x="495" y="226" class="t s" text-anchor="middle">receiver on 127.0.0.1:4318</text>
+<rect x="375" y="250" width="240" height="44" rx="6" class="chip"/>
+<text x="495" y="278" class="t" text-anchor="middle">OTLP receiver (fans out)</text>
+
+<line x1="445" y1="294" x2="445" y2="323" class="ln" marker-end="url(#a-n)"/>
+<line x1="580" y1="294" x2="580" y2="428" class="ln" marker-end="url(#a-n)"/>
+
+<rect x="375" y="325" width="140" height="44" rx="6" class="chip cloudc"/>
+<text x="445" y="345" class="t" text-anchor="middle">batch</text>
+<text x="445" y="361" class="t s" text-anchor="middle">all events</text>
+
+<rect x="375" y="430" width="240" height="40" rx="6" class="chip rcptc"/>
+<text x="495" y="455" class="t" text-anchor="middle">keep game.session.end only</text>
+<line x1="495" y1="470" x2="495" y2="483" class="ln" marker-end="url(#a-n)"/>
+<rect x="375" y="485" width="240" height="40" rx="6" class="chip rcptc"/>
+<text x="495" y="510" class="t" text-anchor="middle">strip screenshot_jpg</text>
+<line x1="495" y1="525" x2="495" y2="538" class="ln" marker-end="url(#a-n)"/>
+<rect x="375" y="540" width="240" height="40" rx="6" class="chip rcptc"/>
+<text x="495" y="565" class="t" text-anchor="middle">batch (0.5 s), short retry</text>
+
+<!-- Alloy to Grafana Cloud -->
+<line x1="515" y1="347" x2="1018" y2="347" class="ln cloudl" marker-end="url(#a-cloud)"/>
+<text x="800" y="313" class="t cloudt b" text-anchor="middle">OTLP/HTTP + access token</text>
+<text x="800" y="332" class="t s" text-anchor="middle">every trace and log, unchanged</text>
+<text x="800" y="372" class="t s" text-anchor="middle">over the venue's internet</text>
+
+<!-- Receiver -->
+<line x1="615" y1="560" x2="738" y2="560" class="ln rcptl" marker-end="url(#a-rcpt)"/>
+<text x="690" y="543" class="t s" text-anchor="middle">OTLP/JSON</text>
+<text x="690" y="582" class="t s" text-anchor="middle">:9000</text>
+<rect x="740" y="510" width="190" height="100" rx="8" class="box rcptb"/>
+<text x="835" y="543" class="t b" text-anchor="middle">receiver.py</text>
+<text x="835" y="565" class="t s" text-anchor="middle">skips score 0, repeats,</text>
+<text x="835" y="584" class="t s" text-anchor="middle">and stale games</text>
+
+<!-- Receiver to printer -->
+<line x1="930" y1="560" x2="1018" y2="560" class="ln rcptl" marker-end="url(#a-rcpt)"/>
+<text x="984" y="543" class="t s" text-anchor="middle">serial0</text>
+<text x="984" y="582" class="t s" text-anchor="middle">9600 baud</text>
+
+<!-- Grafana Cloud -->
+<rect x="1020" y="120" width="240" height="290" rx="10" class="box cloudb"/>
+<text x="1140" y="154" class="t b" text-anchor="middle">Grafana Cloud</text>
+<rect x="1040" y="172" width="200" height="40" rx="6" class="chip"/>
+<text x="1140" y="197" class="t" text-anchor="middle">Tempo: traces</text>
+<rect x="1040" y="222" width="200" height="40" rx="6" class="chip"/>
+<text x="1140" y="247" class="t" text-anchor="middle">Loki: logs</text>
+<rect x="1040" y="272" width="200" height="120" rx="6" class="chip"/>
+<text x="1140" y="296" class="t" text-anchor="middle">Dashboards</text>
+<text x="1140" y="322" class="t s" text-anchor="middle">Recent Games</text>
+<text x="1140" y="342" class="t s" text-anchor="middle">Leaderboard</text>
+<text x="1140" y="362" class="t s" text-anchor="middle">Operator Insights</text>
+<text x="1140" y="382" class="t s" text-anchor="middle">Now Playing</text>
+
+<!-- Printer -->
+<rect x="1020" y="495" width="240" height="130" rx="10" class="box rcptb"/>
+<text x="1140" y="530" class="t b" text-anchor="middle">CSN-A2 thermal printer</text>
+<text x="1140" y="554" class="t s" text-anchor="middle">58 mm, ESC/POS</text>
+<text x="1140" y="578" class="t" text-anchor="middle">prints a receipt per game</text>
+<text x="1140" y="600" class="t s" text-anchor="middle">logo, initials, score, stage</text>
+
+<!-- Fail-safe -->
+<rect x="20" y="668" width="1240" height="72" rx="10" class="note"/>
+<text x="640" y="698" class="t" text-anchor="middle">No printer at the demo? Stop the receiver. Alloy retries for about 5 seconds, drops the receipt, and logs a warning.</text>
+<text x="640" y="722" class="t s" text-anchor="middle">The game and the Grafana Cloud path never wait on the printer branch, so nothing else changes.</text>
+</svg>

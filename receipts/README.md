@@ -8,6 +8,8 @@ Planning background: the "Game-end receipts via MQTT" section at the end of
 Receipt rendering for a CSN-A2 thermal printer: designed on the Mac with a simulator, then proven on a real printer.
 To set up a Raspberry Pi with the printer, see [`PI_SETUP.md`](PI_SETUP.md).
 
+![Receipts architecture](architecture.png)
+
 ## Running
 
 ```

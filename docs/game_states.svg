@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 790" width="1320" height="790" class="diagram" role="img" aria-label="State machine of the CannonBall-SE game engine: attract screens, music select, initials entry, countdown, playing, bonus or game over, course map, then the best OutRunners table, and back to attract mode."><style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1f24;font-size:15px}
+.bg{fill:#ffffff}
+.state{fill:#f2f4f7;stroke:#b8c1cb;stroke-width:1.5}
+.state.hi{fill:#e6f4f2;stroke:#0b7f78;stroke-width:2.5}
+.state.ghost{fill:none;stroke-dasharray:6 5}
+.dec{fill:#ffffff;stroke:#1b1f24;stroke-width:1.5}
+.lane{fill:none;stroke:#b8c1cb;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.note{fill:none;stroke:#58626e;stroke-width:1.5;stroke-dasharray:7 5}
+.ln{fill:none;stroke:#1b1f24;stroke-width:2;stroke-linejoin:round}
+.head{fill:#1b1f24}
+.dot{fill:#1b1f24}
+.t.b{font-weight:650;font-size:16px}
+.t.s{font-size:13px;fill:#58626e}
+.t.code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;fill:#58626e}
+.e{font-size:13px;fill:#58626e}
+.lbl{font-size:15px;font-weight:650}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker></defs>
+<rect x="0" y="0" width="1320" height="790" class="bg"/>
+<rect x="70" y="48" width="920" height="170" rx="12" class="lane"/>
+<text x="86" y="70" class="lbl" text-anchor="start" >Attract loop, no credits</text>
+<rect x="90" y="95" width="240" height="80" rx="8" class="state"/>
+<text x="210.0" y="121.0" class="t b" text-anchor="middle" >Attract mode</text>
+<text x="210.0" y="140.0" class="t code" text-anchor="middle" >GS_INIT / GS_ATTRACT</text>
+<text x="210.0" y="159.0" class="t s" text-anchor="middle" >demo car drives itself</text>
+<rect x="410" y="95" width="240" height="80" rx="8" class="state"/>
+<text x="530.0" y="121.0" class="t b" text-anchor="middle" >Best OutRunners</text>
+<text x="530.0" y="140.0" class="t code" text-anchor="middle" >GS_INIT_BEST1 / GS_BEST1</text>
+<text x="530.0" y="159.0" class="t s" text-anchor="middle" >high score table on show</text>
+<rect x="730" y="95" width="240" height="80" rx="8" class="state"/>
+<text x="850.0" y="121.0" class="t b" text-anchor="middle" >OutRun logo</text>
+<text x="850.0" y="140.0" class="t code" text-anchor="middle" >GS_INIT_LOGO / GS_LOGO</text>
+<text x="850.0" y="159.0" class="t s" text-anchor="middle" >logo screen</text>
+<path d="M330,135 L408,135" class="ln" marker-end="url(#a)"/>
+<text x="369" y="127" class="e" text-anchor="middle" >timer</text>
+<path d="M650,135 L728,135" class="ln" marker-end="url(#a)"/>
+<text x="689" y="127" class="e" text-anchor="middle" >timer</text>
+<path d="M850,175 L850,198 L210,198 L210,177" class="ln" marker-end="url(#a)"/>
+<text x="530" y="190" class="e" text-anchor="middle" >timer: resume attract</text>
+<circle cx="300" cy="26" r="6" class="dot"/>
+<path d="M300,32 L300,93" class="ln" marker-end="url(#a)"/>
+<text x="312" y="44" class="e" text-anchor="start" >boot()</text>
+<path d="M210,218 L210,268" class="ln" marker-end="url(#a)"/>
+<text x="220" y="248" class="e" text-anchor="start" >credit inserted (or START in freeplay)</text>
+<rect x="90" y="270" width="220" height="90" rx="8" class="state"/>
+<text x="200.0" y="301.0" class="t b" text-anchor="middle" >Music select</text>
+<text x="200.0" y="320.0" class="t code" text-anchor="middle" >GS_INIT_MUSIC / GS_MUSIC</text>
+<text x="200.0" y="339.0" class="t s" text-anchor="middle" >player picks the radio tune</text>
+<rect x="410" y="270" width="220" height="90" rx="8" class="state hi"/>
+<text x="520.0" y="301.0" class="t b" text-anchor="middle" >Enter your initials</text>
+<text x="520.0" y="320.0" class="t code" text-anchor="middle" >GS_INIT_NAME / GS_NAME</text>
+<text x="520.0" y="339.0" class="t s" text-anchor="middle" >A-Z . DEL END, no timer</text>
+<rect x="730" y="270" width="220" height="90" rx="8" class="state"/>
+<text x="840.0" y="301.0" class="t b" text-anchor="middle" >Countdown</text>
+<text x="840.0" y="320.0" class="t code" text-anchor="middle" >GS_INIT_GAME / GS_START1-3</text>
+<text x="840.0" y="339.0" class="t s" text-anchor="middle" >credit used, car drives in</text>
+<rect x="1050" y="270" width="220" height="90" rx="8" class="state"/>
+<text x="1160.0" y="301.0" class="t b" text-anchor="middle" >Playing</text>
+<text x="1160.0" y="320.0" class="t code" text-anchor="middle" >GS_INGAME</text>
+<text x="1160.0" y="339.0" class="t s" text-anchor="middle" >player in control, clock running</text>
+<path d="M310,315 L408,315" class="ln" marker-end="url(#a)"/>
+<text x="359" y="305" class="e" text-anchor="middle" >START</text>
+<text x="359" y="336" class="e" text-anchor="middle" >needs credit</text>
+<path d="M630,315 L728,315" class="ln" marker-end="url(#a)"/>
+<text x="679" y="305" class="e" text-anchor="middle" >3 initials</text>
+<text x="679" y="336" class="e" text-anchor="middle" >or END</text>
+<path d="M950,315 L1048,315" class="ln" marker-end="url(#a)"/>
+<text x="999" y="305" class="e" text-anchor="middle" >countdown</text>
+<text x="999" y="336" class="e" text-anchor="middle" >ends</text>
+<path d="M250,360 L250,392 L840,392 L840,362" class="ln" marker-end="url(#a)"/>
+<text x="545" y="384" class="e" text-anchor="middle" >timer ends before START: straight to the game, no initials entered</text>
+<path d="M1160,360 L1160,448" class="ln" marker-end="url(#a)"/>
+<text x="1170" y="414" class="e" text-anchor="start" >reached the</text>
+<text x="1170" y="431" class="e" text-anchor="start" >goal line</text>
+<path d="M1090,360 L1090,416 L900,416 L900,448" class="ln" marker-end="url(#a)"/>
+<text x="1000" y="408" class="e" text-anchor="middle" >clock hits zero</text>
+<rect x="1050" y="450" width="220" height="90" rx="8" class="state"/>
+<text x="1160.0" y="481.0" class="t b" text-anchor="middle" >Goal reached</text>
+<text x="1160.0" y="500.0" class="t code" text-anchor="middle" >GS_INIT_BONUS / GS_BONUS</text>
+<text x="1160.0" y="519.0" class="t s" text-anchor="middle" >bonus road, end sequence</text>
+<rect x="730" y="450" width="220" height="90" rx="8" class="state"/>
+<text x="840.0" y="481.0" class="t b" text-anchor="middle" >Game over</text>
+<text x="840.0" y="500.0" class="t code" text-anchor="middle" >GS_INIT_GAMEOVER / GS_GAMEOVER</text>
+<text x="840.0" y="519.0" class="t s" text-anchor="middle" >GAME OVER text, about 3 s</text>
+<rect x="410" y="450" width="220" height="90" rx="8" class="state"/>
+<text x="520.0" y="481.0" class="t b" text-anchor="middle" >Course map</text>
+<text x="520.0" y="500.0" class="t code" text-anchor="middle" >GS_INIT_MAP / GS_MAP</text>
+<text x="520.0" y="519.0" class="t s" text-anchor="middle" >route shown on the map</text>
+<path d="M1050,495 L952,495" class="ln" marker-end="url(#a)"/>
+<text x="1001" y="485" class="e" text-anchor="middle" >safety timer</text>
+<text x="1001" y="512" class="e" text-anchor="middle" >runs out</text>
+<path d="M730,495 L632,495" class="ln" marker-end="url(#a)"/>
+<text x="681" y="485" class="e" text-anchor="middle" >after 3 s</text>
+<path d="M1160,540 L1160,585 L520,585 L520,542" class="ln" marker-end="url(#a)"/>
+<text x="1000" y="577" class="e" text-anchor="middle" >end sequence over</text>
+<rect x="90" y="670" width="330" height="80" rx="8" class="state hi"/>
+<text x="255.0" y="696.0" class="t b" text-anchor="middle" >Best OutRunners: score entry</text>
+<text x="255.0" y="715.0" class="t code" text-anchor="middle" >GS_INIT_BEST2 / GS_BEST2</text>
+<text x="255.0" y="734.0" class="t s" text-anchor="middle" >table, initials, save when the timer ends</text>
+<path d="M470,540 L470,700 L422,700" class="ln" marker-end="url(#a)"/>
+<text x="478" y="640" class="e" text-anchor="start" >map finished</text>
+<path d="M150,670 L150,362" class="ln" marker-end="url(#a)"/>
+<text x="158" y="520" class="e" text-anchor="start" >START with a credit</text>
+<path d="M90,710 L40,710 L40,135 L88,135" class="ln" marker-end="url(#a)"/>
+<text x="28" y="420" class="e" text-anchor="middle" transform="rotate(-90 28 420)">timer ends: GS_REINIT → GS_INIT</text></svg>

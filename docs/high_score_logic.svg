@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 880" width="1320" height="880" class="diagram" role="img" aria-label="Logic in the best OutRunners state: find the table row the score beats, insert it, take initials from the earlier entry screen or from manual entry, then save the table when the timer ends."><style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1f24;font-size:15px}
+.bg{fill:#ffffff}
+.state{fill:#f2f4f7;stroke:#b8c1cb;stroke-width:1.5}
+.state.hi{fill:#e6f4f2;stroke:#0b7f78;stroke-width:2.5}
+.state.ghost{fill:none;stroke-dasharray:6 5}
+.dec{fill:#ffffff;stroke:#1b1f24;stroke-width:1.5}
+.lane{fill:none;stroke:#b8c1cb;stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.note{fill:none;stroke:#58626e;stroke-width:1.5;stroke-dasharray:7 5}
+.ln{fill:none;stroke:#1b1f24;stroke-width:2;stroke-linejoin:round}
+.head{fill:#1b1f24}
+.dot{fill:#1b1f24}
+.t.b{font-weight:650;font-size:16px}
+.t.s{font-size:13px;fill:#58626e}
+.t.code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11.5px;fill:#58626e}
+.e{font-size:13px;fill:#58626e}
+.lbl{font-size:15px;font-weight:650}
+</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="head"/></marker></defs>
+<rect x="0" y="0" width="1320" height="880" class="bg"/>
+<rect x="40" y="60" width="300" height="80" rx="8" class="state"/>
+<text x="190.0" y="86.0" class="t b" text-anchor="middle" >GS_INIT_BEST2</text>
+<text x="190.0" y="105.0" class="t code" text-anchor="middle" >ohiscore.init()</text>
+<text x="190.0" y="124.0" class="t s" text-anchor="middle" >state = GETPOS, score_pos = -1</text>
+<path d="M340,100 L415,100" class="ln" marker-end="url(#a)"/>
+<polygon points="530,45.0 645.0,100 530,155.0 415.0,100" class="dec"/>
+<text x="530" y="95.5" class="t" text-anchor="middle" >score beats a</text>
+<text x="530" y="114.5" class="t" text-anchor="middle" >table row?</text>
+<text x="190" y="172" class="e" text-anchor="middle" >table has 20 rows, checked from the top,</text>
+<text x="190" y="190" class="e" text-anchor="middle" >strictly greater (a tie loses)</text>
+<path d="M645,100 L760,100" class="ln" marker-end="url(#a)"/>
+<text x="702" y="92" class="e" text-anchor="middle" >yes</text>
+<rect x="760" y="50" width="300" height="100" rx="8" class="state hi"/>
+<text x="910.0" y="76.5" class="t b" text-anchor="middle" >score_pos = first row beaten</text>
+<text x="910.0" y="95.5" class="t code" text-anchor="middle" >insert_score()</text>
+<text x="910.0" y="114.5" class="t s" text-anchor="middle" >shift lower rows down, blank initials,</text>
+<text x="910.0" y="133.5" class="t s" text-anchor="middle" >store total time if game completed</text>
+<path d="M530,155 L530,213" class="ln" marker-end="url(#a)"/>
+<text x="540" y="190" class="e" text-anchor="start" >no</text>
+<rect x="415" y="215" width="230" height="60" rx="8" class="state"/>
+<text x="530.0" y="239.0" class="t b" text-anchor="middle" >score_pos = -1</text>
+<text x="530.0" y="261.0" class="t code" text-anchor="middle" >time_counter = 5</text>
+<path d="M645,245 L760,245" class="ln" marker-end="url(#a)"/>
+<rect x="760" y="215" width="300" height="70" rx="8" class="state"/>
+<text x="910.0" y="244.0" class="t b" text-anchor="middle" >STATE_DISPLAY</text>
+<text x="910.0" y="266.0" class="t s" text-anchor="middle" >draw table, wait for minicar animation</text>
+<path d="M910,150 L910,213" class="ln" marker-end="url(#a)"/>
+<path d="M910,285 L910,338" class="ln" marker-end="url(#a)"/>
+<text x="920" y="318" class="e" text-anchor="start" >STATE_ENTRY: check_name_entry()</text>
+<polygon points="910,340.0 1040.0,395 910,450.0 780.0,395" class="dec"/>
+<text x="910" y="390.5" class="t" text-anchor="middle" >score_pos = -1 ?</text>
+<text x="910" y="409.5" class="t" text-anchor="middle" >(no new high score)</text>
+<path d="M780,395 L640,395" class="ln" marker-end="url(#a)"/>
+<text x="710" y="387" class="e" text-anchor="middle" >yes</text>
+<rect x="415" y="365" width="225" height="60" rx="8" class="state"/>
+<text x="527.5" y="389.0" class="t b" text-anchor="middle" >show YOUR SCORE</text>
+<text x="527.5" y="411.0" class="t s" text-anchor="middle" >nothing to enter</text>
+<path d="M910,450 L910,490" class="ln" marker-end="url(#a)"/>
+<text x="920" y="474" class="e" text-anchor="start" >no</text>
+<polygon points="910,490.0 1040.0,545 910,600.0 780.0,545" class="dec"/>
+<text x="910" y="540.5" class="t" text-anchor="middle" >initials entered</text>
+<text x="910" y="559.5" class="t" text-anchor="middle" >before the game?</text>
+<path d="M780,545 L640,545" class="ln" marker-end="url(#a)"/>
+<text x="710" y="537" class="e" text-anchor="middle" >yes</text>
+<rect x="415" y="505" width="225" height="80" rx="8" class="state hi"/>
+<text x="527.5" y="531.0" class="t b" text-anchor="middle" >copy initials into row</text>
+<text x="527.5" y="550.0" class="t s" text-anchor="middle" >padded with spaces</text>
+<text x="527.5" y="569.0" class="t code" text-anchor="middle" >time_counter = 2</text>
+<path d="M910,600 L910,660" class="ln" marker-end="url(#a)"/>
+<text x="920" y="640" class="e" text-anchor="start" >no</text>
+<rect x="710" y="660" width="400" height="110" rx="8" class="state hi"/>
+<text x="910.0" y="691.5" class="t b" text-anchor="middle" >manual entry on the table</text>
+<text x="910.0" y="710.5" class="t s" text-anchor="middle" >alphabet, flashing letter, red countdown</text>
+<text x="910.0" y="729.5" class="t s" text-anchor="middle" >3rd letter (4th with hiscore_delete): timer = 2</text>
+<text x="910.0" y="748.5" class="t s" text-anchor="middle" >END chosen: timer = 0</text>
+<path d="M415,395 L380,395" class="ln"/>
+<path d="M415,545 L380,545" class="ln"/>
+<path d="M710,715 L380,715 L380,395 L342,395" class="ln" marker-end="url(#a)"/>
+<rect x="40" y="345" width="300" height="100" rx="8" class="state"/>
+<text x="190.0" y="371.5" class="t b" text-anchor="middle" >STATE_DONE</text>
+<text x="190.0" y="390.5" class="t s" text-anchor="middle" >nothing more to do</text>
+<text x="190.0" y="409.5" class="t s" text-anchor="middle" >wait for decrement_timers()</text>
+<text x="190.0" y="428.5" class="t s" text-anchor="middle" >to reach zero</text>
+<path d="M190,445 L190,500" class="ln" marker-end="url(#a)"/>
+<polygon points="190,500.0 310.0,555 190,610.0 70.0,555" class="dec"/>
+<text x="190" y="560.0" class="t" text-anchor="middle" >score_pos &gt; -1 ?</text>
+<path d="M190,610 L190,670" class="ln" marker-end="url(#a)"/>
+<text x="200" y="648" class="e" text-anchor="start" >yes</text>
+<rect x="40" y="670" width="300" height="100" rx="8" class="state hi"/>
+<text x="190.0" y="706.0" class="t b" text-anchor="middle" >config.save_scores()</text>
+<text x="190.0" y="725.0" class="t s" text-anchor="middle" >always saved at timeout,</text>
+<text x="190.0" y="744.0" class="t s" text-anchor="middle" >even if left flashing on ED</text>
+<path d="M190,770 L190,800" class="ln" marker-end="url(#a)"/>
+<rect x="40" y="800" width="300" height="60" rx="8" class="state"/>
+<text x="190.0" y="824.0" class="t b" text-anchor="middle" >oinitengine.init()</text>
+<text x="190.0" y="846.0" class="t code" text-anchor="middle" >GS_REINIT → GS_INIT</text>
+<path d="M70,555 L24,555 L24,830 L38,830" class="ln" marker-end="url(#a)"/>
+<text x="36" y="548" class="e" text-anchor="end" >no</text>
+<rect x="400" y="790" width="860" height="70" rx="8" class="note"/>
+<text x="830" y="815" class="e" text-anchor="middle" >START with a credit while the table is up jumps straight to GS_INIT_MUSIC (outrun.cpp, GS_BEST2 in jump_table).</text>
+<text x="830" y="835" class="e" text-anchor="middle" >That path never reaches the timer-expiry branch, so config.save_scores() is skipped for that visit.</text></svg>
