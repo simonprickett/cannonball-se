@@ -308,7 +308,7 @@ bool OInputs::is_analog_l()
         }
     }
     else
-        delay1 = DELAY_RESET;
+        delay1 = 0; // Centred: next deflection fires immediately
     return false;
 }
 
@@ -323,7 +323,7 @@ bool OInputs::is_analog_r()
         }
     }
     else
-        delay2 = DELAY_RESET;
+        delay2 = 0; // Centred: next deflection fires immediately
     return false;
 }
 
