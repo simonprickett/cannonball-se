@@ -145,6 +145,8 @@ Once it has rebooted, log back in again.
 - Use the information in the main project `README.md` to configure the Grafana Cloud OTel endpoint and other settings.
 - When you're done save your changes.
 
+> **Controller:** the default `config.xml` expects a **USB wired Xbox 360 controller** connected to the Pi (left stick steers, A accelerates, B brakes). See "Default gamepad" in the main `README.md` for the full mapping.
+
 ### Install the ROM Files
 
 - Change to the ROMs folder:

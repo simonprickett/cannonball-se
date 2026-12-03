@@ -91,6 +91,31 @@ Quit can be remapped to `F10` instead of `Esc` in *Menu → Settings → Master 
 
 USB steering wheels, joysticks, and gamepads are supported. For wheels without SDL rumble, CannonBall‑SE can drive rumble via `/dev/hidraw` when supported by the device.
 
+### Default gamepad: wired Xbox 360 controller
+
+The `config.xml` shipped in this repository is configured by default for a **USB wired Xbox 360 controller** plugged into the Pi. Plug it in before starting the game.
+
+| Control | Xbox 360 input |
+| --- | --- |
+| Steer | Left stick (analog, left/right) |
+| Accelerate | A |
+| Brake | B |
+| Change view | Y |
+| Coin-in | Back |
+| Start / Select | Start |
+| Menu | Not mapped on the pad (keyboard `M` only, for maintenance) |
+| Menu navigation | D-pad |
+| Gears | Automatic (`<gear>3</gear>`); LB / RB are mapped to low / high gear |
+
+How this is set up in `config.xml`:
+
+* `<analog enabled="2">` selects "Wheel Only" mode: analog steering with button pedals. Steering uses axis 0 (left stick X) with a small dead zone (`<dead>6</dead>`) to absorb stick drift. Leave `<zone>` at `0`.
+* The `<padconfig>` button numbers are SDL game controller indices (0 = A, 1 = B, 3 = Y, 4 = Back, 6 = Start, 9 = LB, 10 = RB, 11-14 = D-pad up/down/left/right).
+* The menu button is set to `99` (a button that doesn't exist) so the big Xbox/Guide button does nothing in public. The keyboard `M` key still opens the menu.
+* Menu and initials entry can be driven with the left stick as well as the D-pad.
+
+Other controllers can be used by remapping in *Menu → Settings → Controls*, or by editing `<padconfig>` and `<analog>` in `config.xml`. To use the D-pad for steering instead, set `<analog enabled="0">`.
+
 ---
 
 ## Custom Music (WAV/MP3/YM)
