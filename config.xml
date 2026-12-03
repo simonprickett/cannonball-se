@@ -101,8 +101,8 @@
         </keyconfig>
         <!-- Gamepad / Joystick Button Configuration. Easiest to configure with inbuilt menu. -->
         <padconfig>
-            <acc>1</acc>
-            <brake>0</brake>
+            <acc>0</acc>
+            <brake>1</brake>
             <gear>22</gear>
             <start>6</start>
             <coin>4</coin>
@@ -124,7 +124,7 @@
              1 = On
              2 = Wheel Only
         -->
-        <analog enabled="0">
+        <analog enabled="2">
             <!-- Select axis for analog controls 
                  You can place the accelerator and the brake on the same axis if your controller
                  has a split axis setup. This is best avoided though.
@@ -143,7 +143,7 @@
                 <!-- Dead Zone In Centre Of Wheel. Total Wheel Range = 128
                      A Dead zone is useful if the centre accuracy of your wheel is poor.
                      A good Logitech Racing wheel should not need this -->
-                <dead>0</dead>
+                <dead>6</dead>
             </wheel>
             <!-- Force Feedback / Haptic Support -->
             <haptic enabled="0">
