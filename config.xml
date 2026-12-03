@@ -106,7 +106,9 @@
             <gear>22</gear>
             <start>6</start>
             <coin>4</coin>
-            <menu>5</menu>
+            <!-- Menu deliberately unmapped on the pad (99 = no such button) so the public can't open the
+                 game menu with the Xbox/Guide button (5). Use keyboard M for maintenance. -->
+            <menu>99</menu>
             <gear1>9</gear1>
             <gear2>10</gear2>
             <view>3</view>
